@@ -1,0 +1,20 @@
+[
+    {
+        "title": "Wash dishes",
+        "description": "Clean your sink as well",
+        "due_date": "2027-11-18",
+        "completed": true
+    },
+    {
+        "title": "Bed",
+        "description": "Bed",
+        "due_date": "2027-08-22",
+        "completed": false
+    },
+    {
+        "title": "mce",
+        "description": "mce",
+        "due_date": "",
+        "completed": false
+    }
+]

@@ -1,82 +1,47 @@
 # CS 26 Exam 2 – Python Program Technical Documentation
 
-**Program:** Daily Task Manager  
-**Student:** [Calalo, Miguel Agustin]  
-**Course:** CS 26 – Software Development Fundamentals  
+**Program:** Daily Task Manager
+**Student:** Calalo, Miguel Agustin
+**Course:** CS 26 – Software Development Fundamentals
 **Assessment:** Exam 2 – Python Program Technical Documentation (Weeks 4–5)
-    
+
 ## A. Program Title and Overview
 
-The **Daily Task Manager** is a command-line Python program designed for students and other users who need a simple way to organize everyday responsibilities. Users can add tasks with a title, description, and optional due date; view their tasks; mark tasks as completed; and delete tasks.
+The **Daily Task Manager** is a command-line Python program for students and other users. Users can add tasks with a title, description, and optional due date, view tasks, mark them completed, and delete them.
 
-The program stores task information in a JSON file so that saved tasks can be loaded the next time the program runs. Its purpose is to make basic task organization easier while demonstrating Python programming concepts such as lists, tuples, dictionaries, functions, loops, conditional statements, file handling, and error handling.
+Tasks are saved in a JSON file and loaded the next time the program runs. The program uses lists, tuples, dictionaries, functions, loops, conditions, file handling, and error handling.
 
 ## B. Problem Description
 
-People may need to remember school assignments, household responsibilities, appointments, and personal activities. When these responsibilities are not organized, a person may overlook a task or forget its due date. The Daily Task Manager provides a simple way to record and review these responsibilities.
+People forget tasks and due dates when they don't write them down. This program gives a simple way to record and review them.
 
-### Inputs
+**Inputs:** menu choice (1–5), title, description, optional due date (`YYYY-MM-DD`), task number.
 
-- A menu choice from 1 to 5.
-- A task title.
-- A task description.
-- An optional due date in `YYYY-MM-DD` format.
-- A task number when completing or deleting a task.
+**Processing:** check for an empty title, validate the due date, store each task as a dictionary in a list, use functions for each action, read and write the JSON file.
 
-### Processing
-
-- The program checks whether the title is empty.
-- It validates a due date when one is entered.
-- It stores each task as a dictionary in a list.
-- It uses functions to add, display, complete, and delete tasks.
-- It reads and writes task records in a JSON file.
-
-### Outputs
-
-- A numbered list of tasks.
-- Each task's description, due date, and completion status.
-- Confirmation messages when tasks are added, completed, or deleted.
-- Error messages when the user enters invalid information.
-- A JSON file containing saved task records.
+**Outputs:** numbered task list with status, confirmation messages, error messages, saved JSON file.
 
 ## C. Program Objectives
 
-1. Allow users to add a task with a title, description, and optional due date.
-2. Display saved tasks with their current completion status.
-3. Allow users to mark a selected task as completed.
-4. Allow users to delete a selected task.
-5. Save and load task records using a JSON file so that records persist between program runs.
+1. Add a task with title, description, and optional due date.
+2. Show saved tasks with their status.
+3. Mark a task as completed.
+4. Delete a task.
+5. Save and load tasks with JSON so they stay between runs.
 
-## D. Program Requirements and Features
+## D. Requirements and Features
 
-### Requirements
+**Requirements:** Python 3.8 or newer, an editor such as PyCharm, no extra packages.
 
-- Python 3.8 or newer.
-- A Python editor or IDE, such as PyCharm.
-- No external Python packages are required.
+**Features:** add, view, complete, and delete tasks; save and load with JSON; reject an empty title; check the date format; reject invalid menu choices and task numbers.
 
-### Implemented features
+**Limitations:**
+- Text menu only.
+- One local task list in `tasks.json`.
+- No user accounts, reminders, calendar, or graphical interface.
+- If the JSON file is damaged, the program warns the user and starts with an empty list. It does not repair the file.
 
-- Add a task.
-- View all saved tasks.
-- Mark a task as completed.
-- Delete a task.
-- Save and load tasks using JSON.
-- Reject an empty title.
-- Check the date format when a due date is supplied.
-- Reject invalid menu choices and invalid task numbers.
-
-### Assumptions and limitations
-
-- The program is operated through a text-based menu.
-- The due date is optional and must use `YYYY-MM-DD` when supplied.
-- The program is designed for a single local task list stored in `tasks.json`.
-- It does not currently provide user accounts, reminders, calendar synchronization, or a graphical interface.
-- If the JSON file is malformed, the program displays a warning and starts with an empty in-memory task list. It does not automatically repair the damaged file.
-
-## E. Program Structure and Modules
-
-### File structure
+## E. Program Structure
 
 ```text
 Daily-Task-Manager/
@@ -90,102 +55,55 @@ Daily-Task-Manager/
 
 | File | Purpose |
 |---|---|
-| `main.py` | Contains the program's menu, functions, validation, and task operations. |
-| `tasks.json` | Stores task records in JSON format. It begins as an empty list (`[]`). |
-| `README.md` | Explains the project, features, requirements, and how to run it. |
-| `pseudocode.txt` | Describes the program's main logic in pseudocode. |
-| `TEST_CASES.md` | Holds test scenarios and their results. |
-| `.gitignore` | Excludes Python cache files from Git tracking. |
+| `main.py` | Menu, functions, validation, and task actions |
+| `tasks.json` | Saved tasks (starts as `[]`) |
+| `README.md` | Project info and how to run |
+| `pseudocode.txt` | Main logic in pseudocode |
+| `TEST_CASES.md` | Test cases and results |
+| `.gitignore` | Skips Python cache files |
 
-### Modules and imports
-
-The project currently has one user-created Python source file, `main.py`. It imports three modules from Python's standard library:
-
-```python
-import json
-from datetime import datetime
-from pathlib import Path
-```
-
-- `json` reads and writes task data in JSON format.
-- `datetime` checks whether an entered due date matches the required date format.
-- `Path` builds the path to `tasks.json` relative to `main.py` and checks whether the file exists.
-
-These are standard-library imports, not separate custom modules written for this project. The current version is organized into functions within `main.py`; it does not yet split the program into multiple user-created `.py` modules.
+`main.py` is the only source file. It imports `json`, `datetime` (to check the date format), and `Path` (to find `tasks.json`), all from the standard library. The program is split into functions, not into several modules.
 
 ## F. Data Structures
 
-The program uses a list and dictionaries to manage task records. The updated version also uses a tuple for the fixed menu options.
-
-### 1. List
-
+**List** – holds all tasks, since tasks are added and removed.
 ```python
 tasks = load_tasks()
 ```
 
-The `tasks` variable contains the collection of task records. A list is appropriate because users can add tasks, remove tasks, and view multiple records. The list can change while the program is running.
-
-### 2. Tuple
-
+**Tuple** – holds the five menu labels, which never change.
 ```python
-MENU_OPTIONS = (
-    "Add a task",
-    "View tasks",
-    "Mark a task as completed",
-    "Delete a task",
-    "Exit",
-)
+MENU_OPTIONS = ("Add a task", "View tasks", "Mark a task as completed",
+                "Delete a task", "Exit")
 ```
 
-A tuple stores the five menu labels. A tuple is appropriate because these menu options are fixed in this version of the program and do not need to be changed during normal use. Unlike a list, a tuple is immutable.
-
-### 3. Dictionary
-
+**Dictionary** – holds one task, so each part is read by name.
 ```python
-task = {
-    "title": title,
-    "description": description,
-    "due_date": due_date,
-    "completed": False,
-}
+task = {"title": title, "description": description,
+        "due_date": due_date, "completed": False}
 ```
-
-Each task is stored as a dictionary containing related information under named keys. A dictionary is appropriate because the program can access a task's title, description, due date, and completion status by key.
 
 ## G. Functions
 
-The program is divided into functions so that each operation has a clear responsibility.
-
-| Function | Parameters | Return value | Purpose |
+| Function | Parameters | Returns | Purpose |
 |---|---|---|---|
-| `load_tasks()` | None | A list of tasks, or an empty list | Reads saved task data from JSON. |
-| `save_tasks(tasks)` | `tasks` | None | Writes the task list to the JSON file. |
-| `add_task(tasks)` | `tasks` | None | Gets task details, validates them, and adds a task. |
-| `view_tasks(tasks)` | `tasks` | None | Displays tasks and their status. |
-| `get_task_index(tasks, action)` | `tasks`, `action` | An index or `None` | Gets and validates a task number. |
-| `complete_task(tasks)` | `tasks` | None | Marks the selected task as completed. |
-| `delete_task(tasks)` | `tasks` | None | Removes the selected task. |
-| `show_menu()` | None | None | Displays the menu options. |
-| `main()` | None | None | Loads tasks and controls the main menu loop. |
+| `load_tasks()` | none | list of tasks | Read tasks from JSON |
+| `save_tasks(tasks)` | `tasks` | none | Write tasks to JSON |
+| `add_task(tasks)` | `tasks` | none | Get, check, and add a task |
+| `view_tasks(tasks)` | `tasks` | none | Show tasks and status |
+| `get_task_index(tasks, action)` | `tasks`, `action` | index or `None` | Get and check a task number |
+| `complete_task(tasks)` | `tasks` | none | Mark a task completed |
+| `delete_task(tasks)` | `tasks` | none | Remove a task |
+| `show_menu()` | none | none | Print the menu |
+| `main()` | none | none | Load tasks and run the menu loop |
 
-### Code excerpt 1: Adding a task
-
+**Adding a task:** a new dictionary is appended to the list, then `save_tasks()` writes the list. `completed` starts as `False` (Pending).
 ```python
-task = {
-    "title": title,
-    "description": description,
-    "due_date": due_date,
-    "completed": False,
-}
-
 tasks.append(task)
 save_tasks(tasks)
 ```
 
-This excerpt creates a dictionary for a new task. The task is appended to the list, then `save_tasks()` writes the updated list to the JSON file. The `completed` value begins as `False`, meaning the task is pending.
-
-### Code excerpt 2: Validating a task number
-
+**Checking a task number:** the entry is converted to an integer. Non-numbers and numbers out of range are rejected. A valid number returns a zero-based index.
 ```python
 try:
     number = int(input(f"Task number to {action}: "))
@@ -200,86 +118,60 @@ if number < 1 or number > len(tasks):
 return number - 1
 ```
 
-The program converts the user's entry into an integer. If the entry cannot be converted, `ValueError` is handled. It then checks whether the number is within the available task range. The function returns a zero-based list index when the number is valid.
-
 ## H. File Handling
 
-The program uses `tasks.json` as its data file. JSON is a text-based format that can represent lists and dictionaries.
-
-### Reading a file
+The program saves tasks in `tasks.json`.
 
 ```python
-with DATA_FILE.open("r", encoding="utf-8") as file:
+with DATA_FILE.open("r", encoding="utf-8") as file:   # read
     data = json.load(file)
-```
 
-The `"r"` mode opens the file for reading. `json.load()` converts the JSON content into Python data.
-
-### Writing a file
-
-```python
-with DATA_FILE.open("w", encoding="utf-8") as file:
+with DATA_FILE.open("w", encoding="utf-8") as file:   # write
     json.dump(tasks, file, indent=4)
 ```
 
-The `"w"` mode opens the file for writing. `json.dump()` writes the task list as JSON. This replaces the file's previous contents with the current task data.
+`with` closes the file when the block ends, even if an error happens.
 
-### Purpose of `with`
-
-The `with` statement manages the file context and closes the file after the indented block finishes, including when an exception occurs during the operation.
-
-### Missing or malformed files
-
-- If `tasks.json` does not exist, `load_tasks()` returns an empty list.
-- If the file contains invalid JSON or cannot be read, the program catches `json.JSONDecodeError` or `OSError`, displays a warning, and returns an empty list.
-- If the JSON value is not a list, the program returns an empty list.
-- If saving fails because of a file-related error, `save_tasks()` displays an error message.
-
-Task records persist between runs when the JSON file is successfully saved.
+- Missing file: return an empty list.
+- Invalid JSON or unreadable file: show a warning, return an empty list.
+- JSON that is not a list: return an empty list.
+- Save fails: show an error message.
 
 ## I. Error Handling
 
-The program uses input validation and `try`/`except` blocks to handle expected problems.
-
 | Situation | Handling |
 |---|---|
-| Empty task title | Displays a message and does not add the task. |
-| Incorrect due-date format | Catches `ValueError` and asks for `YYYY-MM-DD`. |
-| Non-numeric task number | Catches `ValueError` and asks for a whole number. |
-| Task number outside the available range | Displays the valid range and does not change a task. |
-| Missing, unreadable, or malformed JSON file | Handles file or JSON errors and returns an empty list. |
-| File cannot be saved | Catches `OSError` and displays an error message. |
-| Invalid menu choice | Displays a message and returns to the menu. |
+| Empty title | Message; task not added |
+| Wrong date format | Ask for `YYYY-MM-DD` |
+| Task number not a number | Ask for a whole number |
+| Task number out of range | Show valid range; no change |
+| Missing, unreadable, or bad JSON | Handle error; use empty list |
+| File cannot be saved | Show error message |
+| Invalid menu choice | Message; back to menu |
 
-Input-validation errors arise from data that is entered in a manner inconsistent with the program's requirements, or from data that lies outside of the allowable range. Exceptions pertaining to files are processed independently. The current program does not have a general exception processor for every type of program error (there is no code for this); it is possible that some program errors are not caught and must be investigated.
+There is no general handler for every error, so some unexpected errors may not be caught.
 
 ## J. Testing, Debugging, and Results
 
-### Test cases
-
-| Test ID | Scenario | Input / Action | Expected result | Simulated actual result | Status |
+| ID | Scenario | Input / Action | Expected | Simulated actual | Status |
 |---|---|---|---|---|---|
-| TC01 | Normal case: add and view a task | Add `Study Python`, description `Review loops`, due date `2026-11-20`, then view tasks | Task is saved and displayed as Pending | Program displayed “Task added successfully” and showed the task as Pending | PASS |
-| TC02 | Boundary case: task number below range | Add one task, then enter `0` when asked which task to complete | Program rejects the number and displays the valid range | Program displayed “Choose a number from 1 to 1.” | PASS |
-| TC03 | Invalid menu input | Enter `hello` at the main menu | Program displays an invalid-choice message and continues | Program displayed “Invalid choice. Select a number from 1 to 5.” | PASS |
-| TC04 | Invalid date format | Enter `20-11-2026` as the due date | Program rejects the date and does not add the task | Program displayed “Invalid date. Use YYYY-MM-DD.” and did not save the task | PASS |
-| TC05 | File persistence | Add a task, exit, start the program again, and view tasks | Previously saved task is displayed after restarting | The task `Read chapter` appeared after the second program run | PASS |
+| TC01 | Normal | Add `Study Python`, `Review loops`, `2026-11-20`; view | Saved, shown as Pending | "Task added successfully"; shown as Pending | PASS |
+| TC02 | Number too low | Add one task; complete number `0` | Rejected with valid range | "Choose a number from 1 to 1." | PASS |
+| TC03 | Invalid menu | Enter `hello` | Invalid-choice message; continue | "Invalid choice. Select a number from 1 to 5." | PASS |
+| TC04 | Invalid date | Due date `20-11-2026` | Rejected; not saved | "Invalid date. Use YYYY-MM-DD."; not saved | PASS |
+| TC05 | Persistence | Add task, exit, restart, view | Task still shown | `Read chapter` shown after restart | PASS |
 
-### Debugging and verification
-
-No defect in the program was seen in these five simulated scenarios. Verification was done to ensure that the program received correct task information, that invalid task data was rejected, that the range of task numbers was adhered to, and that saved data was retained between different runs of the program. These scenarios were found to have the expected program messages and task-file changes in their test results.
-
-This verification does not guarantee that all possible input or file conditions are not faulty. Further testing may take place.
+No defect was seen in these five simulated tests. They check that task data is correct, invalid data is rejected, task numbers stay in range, and saved data lasts between runs. They do not prove the program is free of faults, so more testing may be needed.
 
 ## K. Conclusion
 
-The Daily Task Manager is a command line version of basic task organization. It enables to add, view, complete and delete tasks, and also save records between runs, using JSON. The project is an example of lists, tuples, dictionaries, functions, loops, conditional statements, file handling, and error handling.
+The Daily Task Manager is a command-line program that adds, views, completes, and deletes tasks and saves them with JSON. It shows lists, tuples, dictionaries, functions, loops, conditions, file handling, and error handling.
 
-The current disadvantages of it are that it doesn't have a GUI, users, reminders, or multi-user storage. Possible future improvements include adding task priorities, search and filtering, and a graphical user interface.
+Its limits are no graphical interface, user accounts, reminders, or multi-user storage. Future ideas: task priorities, search and filtering, and a graphical interface.
 
 ## L. References
 
-- CS 26 – Software Development Fundamentals, *Exam 2: Python Program Technical Documentation (Weeks 4–5)*, student instructions provided for this assessment.
+- CS 26 – Software Development Fundamentals, *Exam 2: Python Program Technical Documentation (Weeks 4–5)*, student instructions.
 - Python Software Foundation, *Python Documentation*: https://docs.python.org/3/
 - Python Software Foundation, *json — JSON encoder and decoder*: https://docs.python.org/3/library/json.html
 
