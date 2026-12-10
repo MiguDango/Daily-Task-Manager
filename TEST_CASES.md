@@ -1,5 +1,6 @@
 # Test Cases – Daily Task Manager
 
+> These results are simulated. Run the same tests in PyCharm and update the actual results if your instructor asks for your own test evidence.
 
 | ID | Type | Action | Expected | Simulated actual | Status |
 |---|---|---|---|---|---|
