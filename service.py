@@ -1,3 +1,4 @@
+"""Business logic between the GUI and the repository."""
 
 import json
 from datetime import datetime, timedelta
@@ -123,10 +124,15 @@ class TaskService:
         if not isinstance(data, list):
             raise ValueError("JSON file must contain a list of tasks.")
 
-        tasks = [
-            build_task("General", item.get("title", ""), item.get("description", ""),
-                       item.get("due_date", ""), item.get("completed", False))
-            for item in data
-        ]
+        tasks = []
+        for item in data:
+            if not isinstance(item, dict):
+                raise ValueError("Each task in the file must be an object with a title.")
+            completed = item.get("completed", False)
+            if not isinstance(completed, bool):
+                raise ValueError("'completed' must be true or false.")
+            tasks.append(build_task("General", item.get("title", ""),
+                                    item.get("description", ""),
+                                    item.get("due_date", ""), completed))
         self.repository.add_many(tasks)
         return len(tasks)
